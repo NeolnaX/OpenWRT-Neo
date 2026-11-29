@@ -24,6 +24,14 @@ sed -i "s/192\.168\.[0-9]*\.[0-9]*/$WRT_IP/g" $CFG_FILE
 #修改默认主机名
 sed -i "s/hostname='.*'/hostname='$WRT_NAME'/g" $CFG_FILE
 
+#设置默认root密码（为空或"无"则保持空密码）
+SHADOW_FILE="./package/base-files/files/etc/shadow"
+if [ -n "${WRT_PW:-}" ] && [ "$WRT_PW" != "无" ] && [ -f "$SHADOW_FILE" ]; then
+	PW_HASH=$(openssl passwd -5 "$WRT_PW")
+	awk -v hash="$PW_HASH" -F: 'BEGIN{OFS=":"} $1=="root"{$2=hash} {print}' "$SHADOW_FILE" > "${SHADOW_FILE}.tmp"
+	mv "${SHADOW_FILE}.tmp" "$SHADOW_FILE"
+fi
+
 #配置文件修改
 echo "CONFIG_PACKAGE_luci=y" >> ./.config
 echo "CONFIG_LUCI_LANG_zh_Hans=y" >> ./.config

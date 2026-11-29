@@ -4,13 +4,12 @@
 name: Cache-Clean
 
 on:
-  #自动清理：每周一早上4点
-  schedule:
-    - cron: 0 20 * * 0
-  #手动清理
+  #仅保留手动清理（自动缓存轮转由 WRT-CORE.yml 的 cache-rollover 完成）
   workflow_dispatch:
 
-permissions: write-all
+permissions:
+  contents: read
+  actions: write
 
 env:
   GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
@@ -20,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Projects
-        uses: actions/checkout@main
+        uses: actions/checkout@v7
 
       - name: Cache Clean
         run: gh cache delete --all

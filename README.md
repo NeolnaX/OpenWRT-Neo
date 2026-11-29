@@ -1,69 +1,30 @@
-# 高质量<免费>交流群
+# OpenWRT-Neo
 
-[IPQ技术讨论群](https://qm.qq.com/q/v7nMhzB4oU)
+基于 GitHub Actions 的 ImmortalWrt 云编译固件仓库，集成 `ua2f-rs`（Rust + Aya eBPF TC + Connmark 门控 Flowtable 分流）及常用网络/系统组件。
 
-# 高质量<付费>中转站
+## 支持平台
 
-[Krill-Code](https://www.krill-code.com/register?invite=959NHQCZGT)
+- **X86** (`x86_64`)
+- **ROCKCHIP** (`armv8` — NanoPi R4S/R5S/R6S 等)
+- **MEDIATEK Filogic** (`MT7981` / `MT7986` / `MT7988`，含 Wi-Fi / 无 Wi-Fi)
+- **QUALCOMMAX** (`IPQ60XX` / `IPQ807X`，含 Wi-Fi / 无 Wi-Fi)
+- **QUALCOMMBE** (`IPQ53XX` / `IPQ95XX`)
+- **AIROHA** (`AN7581` / `AN7583`)
 
-# 本地编译器
+## 核心预装功能
 
-https://github.com/VIKINGYFY/OWRT-Tools.git
+- **UA2F-RS (`luci-app-ua2f-rs`)**：支持 eBPF TC 快速路径与 `fw4` Connmark 门控硬件/软件流表卸载
+- **网络与管理**：`HomeProxy`、`FullCone NAT`、`UPnP`、`WolUltra`、`AutoReboot`、`vantage` 主题
+- **排错工具**：`curl`、`iperf3`、`conntrack`、`tc-tiny`、`btop`
 
-# 自用修改版插件
+## 默认登录信息
 
-https://github.com/VIKINGYFY/packages.git
+- **后台地址**：`http://192.168.10.1`
+- **用户名**：`root`（默认空密码，除非在工作流 `WRT_PW` 中显式设置）
+- **默认 Wi-Fi**：`OWRT` / 密码 `12345678`
 
-# OpenWRT-CI
+## 自动编译与手动工作流
 
-官方版：
-
-https://github.com/immortalwrt/immortalwrt.git
-
-自用版：
-
-https://github.com/VIKINGYFY/immortalwrt.git
-
-# U-BOOT
-
-高通版-沉心：
-
-https://github.com/chenxin527/uboot-qsdk12.5-build.git
-
-高通版-小猪：
-
-https://github.com/1980490718/u-boot-2016.git
-
-联发科-全新版：
-
-https://github.com/VIKINGYFY/UBOOT-CI/releases
-
-联发科-官方版：
-
-https://drive.wrt.moe/uboot/mediatek
-
-# 固件简要说明
-
-固件每天早上5点自动编译。
-
-固件信息里的时间为编译开始的时间，方便核对上游源码提交时间。
-
-MEDIATEK系列、QUALCOMMAX系列、ROCKCHIP系列、X86系列。
-
-# 目录简要说明
-
-workflows——自定义CI配置
-
-Scripts——自定义脚本
-
-Config——自定义配置
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=vikingyfy%2Fopenwrt-ci&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=vikingyfy/openwrt-ci&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=vikingyfy/openwrt-ci&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=vikingyfy/openwrt-ci&type=date&legend=top-left" />
- </picture>
-</a>
+- **定时编译**：每天北京时间 `05:00` 自动执行 `Auto-Clean` 后触发全平台编译
+- **手动清理**：`Auto-Clean` 支持勾选 `purge_all` 彻底清空历史 Release 与工作流记录
+- **配置预检**：`WRT-TEST` 可仅生成 `.config` 而不执行完整编译

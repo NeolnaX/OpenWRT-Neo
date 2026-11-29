@@ -25,11 +25,14 @@ on:
         type: boolean
 
 #CI权限
-permissions: write-all
+permissions:
+  contents: write
+  actions: write
 
 #CI任务
 jobs:
   config:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     name: ${{matrix.CONFIG}}
     strategy:
       fail-fast: false
